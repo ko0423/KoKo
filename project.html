@@ -1,108 +1,178 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>愛分享系統 - 專案報告 | Portfolio</title>
-    <style>
-        /* 全局設定 */
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: #fcfcfc; color: #333; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
-        
-        /* 導覽列 */
-        nav { background-color: #ffffff; width: 90%; max-width: 1000px; margin-top: 20px; padding: 15px 30px; border-radius: 50px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 20px; z-index: 100; }
-        .nav-logo { font-weight: bold; color: #7c3aed; letter-spacing: 2px; }
-        .nav-links a { text-decoration: none; color: #555; font-size: 14px; font-weight: 500; margin-left: 20px; transition: color 0.3s; }
-        .nav-links a:hover { color: #7c3aed; }
-
-        /* 報告書區塊 */
-        .report-container { margin-top: 50px; margin-bottom: 80px; background-color: #ffffff; width: 90%; max-width: 900px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); padding: 50px; }
-        .back-link { display: inline-block; margin-bottom: 20px; color: #7c3aed; text-decoration: none; font-weight: bold; font-size: 15px; }
-        .report-title { font-size: 28px; font-weight: bold; color: #111; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 2px solid #f0f0f0; }
-        .report-desc { font-size: 15px; color: #555; line-height: 1.6; margin-bottom: 40px; }
-
-        /* 圖表與技術說明 */
-        .diagram-section { margin-bottom: 50px; padding-bottom: 30px; border-bottom: 1px dashed #eaeaea; }
-        .diagram-section:last-child { border-bottom: none; }
-        .diagram-title { font-size: 20px; font-weight: 600; color: #111; margin-bottom: 10px; border-left: 4px solid #333; padding-left: 10px; }
-        .diagram-img { width: 100%; border-radius: 8px; border: 1px solid #eaeaea; cursor: zoom-in; margin-top: 15px; }
-        .diagram-caption { text-align: center; font-size: 14px; color: #888; margin-top: 10px; margin-bottom: 15px; }
-        .tech-desc { font-size: 15px; color: #444; line-height: 1.6; }
-
-        /* Lightbox */
-        .lightbox-modal { display: none; position: fixed; z-index: 999; padding-top: 50px; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px); }
-        .lightbox-content { margin: auto; display: block; max-width: 90%; max-height: 85vh; border-radius: 8px; }
-        .lightbox-close { position: absolute; top: 20px; right: 35px; color: #f1f1f1; font-size: 40px; font-weight: bold; cursor: pointer; }
-    </style>
+    <title>愛分享系統 - 校園住宿共享平台｜柯樂 LE KO 作品集</title>
+    <meta name="description" content="愛分享系統：以 PHP 與 MySQL 開發的校園租屋媒合平台團隊專題。區分個人負責的租屋申請、電子合約流程與關聯式資料庫設計，以及團隊開發的 SMART ROC 適配度與 Google Maps 周邊機能。">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="柯樂 LE KO 作品集">
+    <meta property="og:title" content="愛分享系統 - 校園住宿共享平台｜柯樂 LE KO">
+    <meta property="og:description" content="PHP 與 MySQL 校園租屋媒合平台團隊專題，個人負責租屋申請、電子合約流程與關聯式資料庫設計，可線上試玩。">
+    <meta property="og:url" content="https://ko0423.github.io/KoKo/project.html">
+    <meta property="og:image" content="https://ko0423.github.io/KoKo/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="zh_TW">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="demo.css">
 </head>
 <body>
 
     <nav>
-        <div class="nav-logo">PORTFOLIO</div>
+        <a href="index.html" class="nav-logo">PORTFOLIO</a>
         <div class="nav-links">
-            <a href="index.html">返回首頁</a>
-            <!-- 已補上正確的 GitHub 連結與開新分頁設定 -->
-            <a href="https://github.com/ko0423" target="_blank">GitHub</a>
+            <a href="index.html">首頁</a>
+            <a href="index.html#projects">專案</a>
+            <a href="https://github.com/ko0423" target="_blank" rel="noopener">GitHub</a>
         </div>
     </nav>
 
-    <div class="report-container">
-        <a href="index.html" class="back-link">← 返回簡歷</a>
-        
-        <h1 class="report-title">專案系統分析與後端實作</h1>
-        <p class="report-desc">
-            系統開發涵蓋需求分析、流程設計至後端實作。以下為專案前期的架構規劃，以及後端資料庫跨表查詢與後台管理介面之實際開發成果。
-        </p>
+    <main class="report-container">
 
-        <div class="diagram-section">
-            <!-- 已修正原本跑版的 1. 標籤 -->
-            <h2 class="diagram-title">1. 系統流程圖</h2>
-            <p class="tech-desc">定義使用者註冊、房源上架、租屋申請至審核之完整操作資料流。</p>
-            <img src="flowchart.png" alt="系統流程圖" class="diagram-img">
-            <p class="diagram-caption">圖一：運作流程圖</p>
+        <h1 class="report-title">愛分享系統 - 校園住宿共享平台</h1>
+        <p class="report-desc">團隊專題，以 PHP 與 MySQL 開發的校園租屋媒合平台。本頁將內容分為「我負責的核心模組」與「團隊整體架構與功能」兩部分，個人負責的程式與組員開發的功能分開說明。</p>
+        <p class="report-meta">團隊人數：<span class="pending-note">【待填：團隊人數】</span></p>
+
+        <div class="btn-group">
+            <button type="button" class="btn-demo" data-demo="housing">線上試玩</button>
+            <a href="https://github.com/ko0423/php-housing-match-core" target="_blank" rel="noopener" class="btn-secondary">GitHub 核心模組</a>
         </div>
 
-        <div class="diagram-section">
-            <h2 class="diagram-title">2. 使用案例圖</h2>
-            <p class="tech-desc">界定管理員、租客與房源提供者之角色權限範圍，作為後續資料庫關聯設計之基礎。</p>
-            <img src="usecase.png" alt="使用案例圖" class="diagram-img">
-            <p class="diagram-caption">圖二：UML 使用案例圖</p>
+        <!-- 我負責的核心模組 -->
+        <div class="part-mine">
+            <div class="part-header">
+                <span class="part-badge mine">我負責</span>
+                <h2>我負責的核心模組</h2>
+            </div>
+
+            <div class="diagram-section">
+                <h3 class="diagram-title">租屋申請流程</h3>
+                <p class="tech-desc">租客填寫租屋申請表，內容包含預計入住日期、租期、入住人數、寵物與開伙需求等，由後端以 Prepared Statement 寫入 rental_applications 資料表。</p>
+            </div>
+
+            <div class="diagram-section">
+                <h3 class="diagram-title">合約審核與電子合約確認流程</h3>
+                <ul class="tech-list">
+                    <li>房東選擇房源後，系統帶入該房源最新一筆租屋申請的租客資料。</li>
+                    <li>房東填寫租期、租金、押金、費用明細與特別條款，並以 Canvas 手寫簽名，合約存為「待租客簽署」狀態。</li>
+                    <li>租客檢視合約內容後手寫簽名，系統將合約更新為「已簽署」並記錄簽署時間。</li>
+                </ul>
+            </div>
+
+            <div class="diagram-section">
+                <h3 class="diagram-title">關聯式資料庫設計</h3>
+                <p class="tech-desc">設計房源、租屋申請與電子合約等資料表及其關聯，電子合約以外鍵對應房源與租屋申請。<span class="pending-note">【待填：負責設計的資料表範圍與總數、ER 圖】</span></p>
+            </div>
+
         </div>
 
-        <div class="diagram-section">
-            <h2 class="diagram-title">3. 後端資料庫整合實作</h2>
-            <p class="tech-desc" style="margin-bottom: 20px;">展示跨模組資料查詢與權限控管之開發項目。</p>
-            
-            <p class="tech-desc"><strong>歷史紀錄顯示：</strong>透過 PHP 與 MySQL，整合周邊生活機能等多個獨立模組之資料表。使用 SQL 查詢將跨表資料依時間軸排序，輸出使用者歷程紀錄。</p>
-            <img src="records.png" alt="跨模組歷史紀錄整合" class="diagram-img">
-            <p class="diagram-caption">圖三：歷史紀錄顯示</p>
+        <!-- 團隊整體架構與功能 -->
+        <div class="part-team">
+            <div class="part-header">
+                <span class="part-badge team">團隊協作</span>
+                <h2>團隊整體架構與功能</h2>
+            </div>
+            <p class="part-intro">以下為團隊共同討論與開發的系統架構與功能。</p>
 
-            <p class="tech-desc" style="margin-top: 30px;"><strong>管理員後台介面：</strong>實作角色權限控制，提供會員數據統計與帳號管理。完成針對帳號資料之 CRUD 功能撰寫。</p>
-            <img src="admin.png" alt="管理員後台" class="diagram-img">
-            <p class="diagram-caption">圖四：管理員後台儀表板</p>
+            <div class="diagram-section">
+                <h3 class="diagram-title">系統流程圖</h3>
+                <p class="tech-desc">定義使用者註冊、房源上架、租屋申請至審核之完整操作資料流。</p>
+                <img src="flowchart.png" alt="系統流程圖：使用者註冊、房源上架、租屋申請至審核的操作流程" class="diagram-img" width="1256" height="581" loading="lazy">
+                <p class="diagram-caption">圖一：運作流程圖</p>
+            </div>
+
+            <div class="diagram-section">
+                <h3 class="diagram-title">使用案例圖</h3>
+                <p class="tech-desc">界定管理員、租客與房源提供者之角色權限範圍，作為後續資料庫關聯設計之基礎。</p>
+                <img src="usecase.png" alt="UML 使用案例圖：管理員、租客與房源提供者的角色與功能" class="diagram-img" width="983" height="557" loading="lazy">
+                <p class="diagram-caption">圖二：UML 使用案例圖</p>
+            </div>
+
+            <div class="diagram-section">
+                <h3 class="diagram-title">適配度邏輯（SMART ROC）</h3>
+                <p class="tech-desc">將使用者對租金、交通、安全等 8 項偏好依評分排序（Rank Order），以 ROC 公式轉換為權重，計算各房源的適配百分比，並以雷達圖呈現結果。</p>
+                <p class="tech-desc"><strong>個人參與：</strong>權重計算與前端展示整合。</p>
+                <img src="feature1.png" alt="房源決策分析頁面：8 項偏好權重滑桿與各房源雷達圖" class="diagram-img" width="1103" height="1248" loading="lazy">
+                <p class="diagram-caption">圖三：房源決策分析頁面</p>
+            </div>
+
+            <div class="diagram-section">
+                <h3 class="diagram-title">Google Maps 周邊機能</h3>
+                <p class="tech-desc">於房源詳細頁面介接 Google Maps 服務，標示座標並輸出周邊超商、車站等生活機能之地標距離。</p>
+                <img src="feature2.png" alt="房源位置地圖與周邊生活機能列表" class="diagram-img" width="1089" height="1230" loading="lazy">
+                <p class="diagram-caption">圖四：房源位置與周邊機能</p>
+            </div>
+
+            <div class="diagram-section">
+                <h3 class="diagram-title">租客評價與續租意願</h3>
+                <p class="tech-desc">租客填寫居住評價與續租意願，寫入資料庫並與對應房源建立關聯，作為系統查詢的歷史依據。</p>
+                <img src="feature3.png" alt="租客評價與續租意願填寫表單" class="diagram-img" width="617" height="716" loading="lazy">
+                <p class="diagram-caption">圖五：評價表單</p>
+            </div>
+
+            <div class="diagram-section">
+                <h3 class="diagram-title">跨模組歷史紀錄</h3>
+                <p class="tech-desc">整合周邊生活機能等多個獨立模組之資料表，以 SQL 查詢將跨表資料依時間軸排序，輸出使用者歷程紀錄。</p>
+                <img src="records.png" alt="使用者跨模組歷史紀錄頁面" class="diagram-img" width="1892" height="922" loading="lazy">
+                <p class="diagram-caption">圖六：歷史紀錄顯示</p>
+            </div>
+
+            <div class="diagram-section">
+                <h3 class="diagram-title">管理員後台</h3>
+                <p class="tech-desc">角色權限控制，提供會員數據統計與帳號管理，包含帳號資料之 CRUD 功能。</p>
+                <img src="admin.png" alt="管理員後台儀表板：會員統計與帳號管理" class="diagram-img" width="1850" height="917" loading="lazy">
+                <p class="diagram-caption">圖七：管理員後台儀表板</p>
+            </div>
         </div>
 
+    </main>
+
+    <footer class="site-footer">
+        <p class="footer-name">柯樂 LE KO</p>
+        <div class="footer-links">
+            <a href="mailto:kole0423@gmail.com">kole0423@gmail.com</a>
+            <a href="https://github.com/ko0423" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <p class="footer-copy">&copy; 2026 柯樂</p>
+    </footer>
+
+    <div id="imageModal" class="lightbox-modal">
+        <button type="button" class="lightbox-close" aria-label="關閉圖片"></button>
+        <img class="lightbox-content" id="expandedImg" alt="">
     </div>
 
-    <!-- Lightbox -->
-    <div id="imageModal" class="lightbox-modal">
-        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
-        <img class="lightbox-content" id="expandedImg">
+    <div id="demoModal" class="demo-modal" aria-hidden="true">
+        <div class="demo-dialog" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
+            <div class="demo-head">
+                <h3 id="demoModalTitle">線上試玩</h3>
+                <button type="button" class="demo-close" aria-label="關閉"></button>
+            </div>
+            <div class="demo-body">
+                <div class="demo-panel" data-panel="housing" hidden></div>
+                <div class="demo-panel" data-panel="rpg" hidden></div>
+                <div class="demo-panel" data-panel="sevens" hidden></div>
+            </div>
+        </div>
     </div>
 
     <script>
         var modal = document.getElementById("imageModal");
         var modalImg = document.getElementById("expandedImg");
-        var imgs = document.getElementsByClassName("diagram-img");
-        for (var i = 0; i < imgs.length; i++) {
-            imgs[i].onclick = function(){
+        document.querySelectorAll(".diagram-img").forEach(function (img) {
+            img.addEventListener("click", function () {
                 modal.style.display = "block";
                 modalImg.src = this.src;
-            }
-        }
+                modalImg.alt = this.alt;
+            });
+        });
         function closeLightbox() { modal.style.display = "none"; }
-        modal.onclick = function(event) { if (event.target == modal) { closeLightbox(); } }
+        modal.querySelector(".lightbox-close").addEventListener("click", closeLightbox);
+        modal.addEventListener("click", function (event) { if (event.target === modal) { closeLightbox(); } });
     </script>
+    <script src="demo.js"></script>
 
 </body>
 </html>

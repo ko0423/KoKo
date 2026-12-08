@@ -1,171 +1,123 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>個人簡歷 | Portfolio</title>
-    <style>
-        /* 全局設定 */
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        html { scroll-behavior: smooth; } /* 加入平滑滾動效果 */
-        body { background-color: #fcfcfc; color: #333; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
-        
-        /* 導覽列 */
-        nav { background-color: #ffffff; width: 90%; max-width: 1000px; margin-top: 20px; padding: 15px 30px; border-radius: 50px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 20px; z-index: 100; }
-        .nav-logo { font-weight: bold; color: #7c3aed; letter-spacing: 2px; }
-        .nav-links { display: flex; gap: 20px; }
-        .nav-links a { text-decoration: none; color: #555; font-size: 14px; font-weight: 500; transition: color 0.3s ease; }
-        .nav-links a:hover { color: #7c3aed; }
-
-        /* 個人資訊 */
-        .profile-container { margin-top: 80px; background-color: #ffffff; width: 90%; max-width: 600px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); padding: 50px 40px; text-align: center; transition: transform 0.3s ease; }
-        .profile-container:hover { transform: translateY(-5px); }
-        
-        /* 大頭貼精準微調：使用小畫家吸取的完美色碼，並保留 120px 大小 */
-        .avatar { 
-            display: block; 
-            margin: 0 auto 20px; 
-            width: 120px; 
-            height: 120px; 
-            border-radius: 50%; 
-            object-fit: contain; 
-            background-color: #dbdadf;
-            border: 3px solid #f0e6ff; 
-        }
-        
-        .name { font-size: 32px; font-weight: bold; color: #111; margin-bottom: 5px; display: inline-block; position: relative; }
-        .name::after { content: ""; position: absolute; width: 40%; height: 4px; background-color: #7c3aed; bottom: -5px; left: 30%; border-radius: 2px; }
-        .eng-name { font-size: 12px; color: #888; letter-spacing: 3px; margin-top: 15px; margin-bottom: 15px; }
-        .major { font-size: 15px; color: #666; margin-bottom: 30px; }
-        
-        /* 技能標籤 */
-        .skills { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
-        .skill-tag { background-color: #f7f3ff; color: #7c3aed; padding: 8px 18px; border-radius: 20px; font-size: 13px; font-weight: 600; transition: all 0.3s ease; border: 1px solid transparent; }
-        
-        /* 聯絡資訊極簡化 */
-        .contact-links { display: flex; justify-content: center; margin-top: 10px; }
-        .email-text { font-size: 15px; color: #666; text-decoration: none; transition: color 0.3s ease; letter-spacing: 1px; font-weight: 500; }
-        .email-text:hover { color: #7c3aed; }
-
-        /* --- 基本資料與經歷區塊 --- */
-        .resume-section { margin-top: 40px; width: 90%; max-width: 800px; display: flex; flex-direction: column; gap: 25px; }
-        .resume-card { background-color: #ffffff; border-radius: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); padding: 35px 40px; text-align: left; }
-        .resume-item { margin-bottom: 25px; padding-bottom: 25px; border-bottom: 1px dashed #eaeaea; }
-        .resume-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
-        .resume-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
-        .resume-title { font-size: 18px; font-weight: bold; color: #222; }
-        .resume-date { font-size: 14px; color: #7c3aed; font-weight: 600; }
-        .resume-org { font-size: 15px; color: #555; font-weight: 500; margin-bottom: 12px; }
-        .resume-desc { font-size: 14.5px; color: #666; line-height: 1.6; margin-bottom: 8px; }
-        .skills-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
-        .skill-badge { background-color: #f0f4f8; color: #475569; padding: 6px 14px; border-radius: 6px; font-size: 13px; border: 1px solid #e2e8f0; }
-
-        /* 專案區塊 */
-        .projects-section { margin-top: 40px; margin-bottom: 80px; width: 90%; max-width: 800px; display: flex; flex-direction: column; gap: 25px; }
-        
-        /* 區塊標題 */
-        .section-title { font-size: 24px; font-weight: bold; color: #111; margin-bottom: 10px; padding-left: 15px; border-left: 4px solid #7c3aed; align-self: flex-start; scroll-margin-top: 100px; }
-        
-        .project-card { background-color: #ffffff; border-radius: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); padding: 40px; text-align: left; }
-        .project-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
-        .project-title { font-size: 20px; font-weight: bold; color: #7c3aed; }
-        .project-role { font-size: 14px; color: #888; }
-        .project-desc { font-size: 15px; color: #555; line-height: 1.6; margin-bottom: 20px; }
-
-        /* 專案亮點圖文 */
-        .feature-item { display: flex; align-items: stretch; gap: 40px; margin-top: 35px; padding-top: 35px; border-top: 1px dashed #eaeaea; }
-        .feature-item:nth-child(even) { flex-direction: row-reverse; }
-        .feature-img-container { flex: 1.2; display: flex; align-items: center; min-width: 0; }
-        .feature-img { width: 100%; height: auto; max-height: 400px; object-fit: contain; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); border: 1px solid #f0f0f0; cursor: zoom-in; }
-        .feature-text-content { flex: 1; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
-        .feature-subtitle { font-size: 18px; font-weight: bold; color: #222; margin-bottom: 10px; }
-        .feature-desc { font-size: 15px; color: #555; line-height: 1.6; }
-
-        /* 按鈕區塊設定 */
-        .btn-group { display: flex; gap: 15px; margin-top: 40px; }
-        
-        .btn-primary { flex: 1; display: inline-block; padding: 12px 25px; background-color: #7c3aed; color: #ffffff; text-decoration: none; border-radius: 30px; font-weight: bold; font-size: 14px; transition: all 0.3s ease; text-align: center; }
-        .btn-primary:hover { background-color: #6d28d9; }
-        
-        /* 次要按鈕樣式 */
-        .btn-secondary { flex: 1; display: inline-block; padding: 12px 25px; background-color: transparent; color: #7c3aed; border: 2px solid #7c3aed; text-decoration: none; border-radius: 30px; font-weight: bold; font-size: 14px; transition: all 0.3s ease; text-align: center; }
-        .btn-secondary:hover { background-color: #f7f3ff; }
-
-        /* Lightbox */
-        .lightbox-modal { display: none; position: fixed; z-index: 999; padding-top: 50px; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px); }
-        .lightbox-content { margin: auto; display: block; max-width: 90%; max-height: 85vh; border-radius: 8px; }
-        .lightbox-close { position: absolute; top: 20px; right: 35px; color: #f1f1f1; font-size: 40px; font-weight: bold; cursor: pointer; }
-
-        /* RWD */
-        @media (max-width: 768px) {
-            .feature-item, .feature-item:nth-child(even) { flex-direction: column; gap: 20px; }
-            .feature-img-container, .feature-text-content { width: 100%; flex: none; }
-            .btn-group { flex-direction: column; gap: 10px; }
-        }
-    </style>
+    <title>柯樂 LE KO｜資管系作品集</title>
+    <meta name="description" content="柯樂，國立聯合大學資訊管理學系。作品集包含愛分享校園租屋媒合平台（PHP、MySQL）、C++ 物件導向 RPG 戰鬥模擬器與排七撲克牌遊戲，皆可線上試玩。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="柯樂 LE KO 作品集">
+    <meta property="og:title" content="柯樂 LE KO｜資管系作品集">
+    <meta property="og:description" content="國立聯合大學資訊管理學系。前後端整合開發、系統分析、資料庫設計與管理；三個專案皆可線上試玩。">
+    <meta property="og:url" content="https://ko0423.github.io/KoKo/">
+    <meta property="og:image" content="https://ko0423.github.io/KoKo/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="zh_TW">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="demo.css">
 </head>
 <body>
 
     <nav>
-        <div class="nav-logo">PORTFOLIO</div>
+        <a href="#top" class="nav-logo">PORTFOLIO</a>
         <div class="nav-links">
-            <a href="#">首頁</a>
-            <a href="#education">學歷與證照</a>
-            <a href="#experience">實務經歷</a>
+            <a href="#top">首頁</a>
             <a href="#projects">專案</a>
-            <a href="https://github.com/ko0423" target="_blank">GitHub</a>
+            <a href="#experience">經歷</a>
+            <a href="#education">學歷、技能與證照</a>
+            <a href="https://github.com/ko0423" target="_blank" rel="noopener">GitHub</a>
         </div>
     </nav>
 
-    <div class="profile-container">
-        <!-- 照片 -->
-        <img src="img.png" alt="大頭貼" class="avatar">
+    <header class="profile-container" id="top">
+        <img src="avatar.webp" alt="柯樂的大頭照" class="avatar" width="120" height="120">
         <h1 class="name">柯樂</h1>
         <p class="eng-name">LE KO</p>
         <p class="major">國立聯合大學・資訊管理學系</p>
-        <div class="skills">
+        <div class="tag-row hero-tags">
             <span class="skill-tag">前後端整合開發</span>
             <span class="skill-tag">系統分析</span>
             <span class="skill-tag">資料庫設計與管理</span>
         </div>
-        
-        <!-- 社群與聯絡資訊區塊改為純 Email -->
-        <div class="contact-links">
-            <a href="mailto:kole0423@gmail.com" class="email-text">kole0423@gmail.com</a>
+        <div class="contact-buttons">
+            <a href="https://github.com/ko0423" target="_blank" rel="noopener" class="btn-contact">GitHub</a>
+            <a href="mailto:kole0423@gmail.com" class="btn-contact">Email</a>
         </div>
-    </div>
+    </header>
 
-    <!-- 經歷與學歷區塊 -->
-    <div class="resume-section">
-        
-        <!-- 教育背景與證照 -->
-        <h2 class="section-title" id="education">學歷與證照</h2>
-        <div class="resume-card">
-            <div class="resume-item">
-                <div class="resume-header">
-                    <h3 class="resume-title">資訊管理學系 學士</h3>
-                    <span class="resume-date">2023.09 - 2027.06</span>
-                </div>
-                <div class="resume-org">國立聯合大學</div>
-                <p class="resume-desc">核心修課包含系統分析、物件導向程式設計及軟體專案管理。語言與工具包含 C++、Java、Python、PHP、HTML/CSS 與 MySQL。</p>
-            </div>
-            
-            <div class="resume-item">
-                <div class="resume-header">
-                    <h3 class="resume-title">專業證照與資格</h3>
-                </div>
-                <div class="skills-grid">
-                    <span class="skill-badge">ICDL Cyber Security 資安認證</span>
-                    <span class="skill-badge">丙級游泳教練證</span>
-                    <span class="skill-badge">水協救生員與BLS證照</span>
-                </div>
-            </div>
-        </div>
+    <section class="projects-section">
+        <h2 class="section-title" id="projects">專案</h2>
 
-        <!-- 課外與實務經歷 -->
+        <article class="project-card">
+            <div class="project-header">
+                <h3 class="project-title">愛分享系統 - 校園住宿共享平台</h3>
+                <span class="project-role">團隊專題｜租屋申請與電子合約流程、資料庫設計</span>
+            </div>
+            <p class="project-desc">以 PHP 與 MySQL 開發的校園租屋媒合平台，將租屋條件與歷屆評價結構化，提供學生比較房源的依據。</p>
+            <div class="tag-row">
+                <span class="skill-tag">PHP</span>
+                <span class="skill-tag">MySQL</span>
+                <span class="skill-tag">Google Maps API</span>
+            </div>
+            <div class="btn-group">
+                <button type="button" class="btn-demo" data-demo="housing">線上試玩</button>
+                <a href="project.html" class="btn-primary">詳細說明</a>
+                <a href="https://github.com/ko0423/php-housing-match-core" target="_blank" rel="noopener" class="btn-secondary">GitHub 核心模組</a>
+            </div>
+        </article>
+
+        <article class="project-card">
+            <div class="project-header">
+                <h3 class="project-title">勇者大戰史萊姆 - 物件導向 RPG 戰鬥模擬器</h3>
+                <span class="project-role">核心邏輯開發</span>
+            </div>
+            <p class="project-desc">使用 C++Builder 開發 RPG 戰鬥模擬器。實作類別繼承、多型與物件組合來設計角色與技能架構，並透過 VCL Timer 元件實作事件觸發，控制回合制遊戲迴圈與狀態管理。</p>
+            <div class="tag-row">
+                <span class="skill-tag">C++</span>
+                <span class="skill-tag">OOP</span>
+                <span class="skill-tag">事件驅動設計</span>
+            </div>
+            <div class="btn-group">
+                <button type="button" class="btn-demo" data-demo="rpg">線上試玩</button>
+                <a href="https://github.com/ko0423/cpp-rpg-simulator" target="_blank" rel="noopener" class="btn-primary">GitHub 專案與展示</a>
+            </div>
+        </article>
+
+        <article class="project-card">
+            <div class="project-header">
+                <h3 class="project-title">排七撲克牌遊戲</h3>
+                <span class="project-role">遊戲規則與演算法實作</span>
+            </div>
+            <p class="project-desc">使用 C++ 開發的主控台排七遊戲，由玩家與三位電腦對戰；實作亂數洗牌、氣泡排序整理手牌，以及判斷每張牌能否上桌的規則檢查。</p>
+            <div class="tag-row">
+                <span class="skill-tag">C++</span>
+                <span class="skill-tag">陣列與排序</span>
+                <span class="skill-tag">規則判斷</span>
+            </div>
+            <div class="btn-group">
+                <button type="button" class="btn-demo" data-demo="sevens">線上試玩</button>
+                <a href="sevens/index.html" class="btn-primary">原始碼與說明</a>
+            </div>
+        </article>
+
+    </section>
+
+    <section class="resume-section">
         <h2 class="section-title" id="experience">實務經歷</h2>
         <div class="resume-card">
-            
+
+            <div class="resume-item">
+                <div class="resume-header">
+                    <h3 class="resume-title">游泳教練（三年教學與溝通經驗）</h3>
+                    <span class="resume-date">2023.07 - 至今</span>
+                </div>
+                <div class="resume-org">多所學校游泳課程</div>
+                <p class="resume-desc">約三年於多所學校擔任游泳教練，學員從 4 歲幼童到高中生，班級規模 1–10 人，依學員年齡與程度調整教學方式與進度；部分學校與十幾位教練協同授課，配合分組與課表安排。另於 2023.09–2024.06 擔任聯合大學游泳隊隊員，配合每週團練與教練課表訓練。</p>
+            </div>
+
             <div class="resume-item">
                 <div class="resume-header">
                     <h3 class="resume-title">資訊管理系學會 活動組幹部</h3>
@@ -174,110 +126,71 @@
                 <p class="resume-desc">負責近百人規模活動的企劃與執行。工作內容包含將活動需求拆解為時程表，追蹤各組任務進度，並處理校方行政流程與場地借用，確保活動依時程推進。</p>
             </div>
 
+        </div>
+    </section>
+
+    <section class="resume-section">
+        <h2 class="section-title" id="education">學歷、技能與證照</h2>
+        <div class="resume-card">
+
             <div class="resume-item">
                 <div class="resume-header">
-                    <h3 class="resume-title">聯合大學游泳隊 隊員</h3>
-                    <span class="resume-date">2023.09 - 2024.06</span>
+                    <h3 class="resume-title">資訊管理學系 學士</h3>
+                    <span class="resume-date">2023.09 - 2027.06</span>
                 </div>
-                <p class="resume-desc">配合每週固定團練與教練課表，執行體能與技術訓練。長期訓練培養出耐心與專注力，反覆除錯與新技術摸索。</p>
+                <div class="resume-org">國立聯合大學</div>
+                <p class="resume-desc">核心修課包含系統分析、物件導向程式設計及軟體專案管理。</p>
+            </div>
+
+            <div class="resume-item">
+                <div class="resume-header">
+                    <h3 class="resume-title">技能</h3>
+                </div>
+                <dl class="skill-list">
+                    <dt>程式語言</dt><dd>C++、Java、Python、PHP</dd>
+                    <dt>網頁</dt><dd>HTML/CSS、JavaScript</dd>
+                    <dt>資料庫</dt><dd>MySQL</dd>
+                </dl>
+            </div>
+
+            <div class="resume-item">
+                <div class="resume-header">
+                    <h3 class="resume-title">專業證照與資格</h3>
+                </div>
+                <div class="skills-grid">
+                    <span class="skill-badge">ICDL Cyber Security 資安認證</span>
+                    <span class="skill-badge">丙級游泳教練證</span>
+                    <span class="skill-badge">水上救生與 BLS 證照</span>
+                </div>
             </div>
 
         </div>
-    </div>
+    </section>
 
-    <!-- 專案區塊 -->
-    <div class="projects-section">
-        <h2 class="section-title" id="projects">專案</h2>
+    <footer class="site-footer">
+        <p class="footer-name">柯樂 LE KO</p>
+        <div class="footer-links">
+            <a href="mailto:kole0423@gmail.com">kole0423@gmail.com</a>
+            <a href="https://github.com/ko0423" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <p class="footer-copy">&copy; 2026 柯樂</p>
+    </footer>
 
-        <div class="project-card">
-            <div class="project-header">
-                <h3 class="project-title">愛分享系統 - 校園住宿共享平台</h3>
-                <span class="project-role">系統分析 / 前後端整合開發</span>
+    <div id="demoModal" class="demo-modal" aria-hidden="true">
+        <div class="demo-dialog" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
+            <div class="demo-head">
+                <h3 id="demoModalTitle">線上試玩</h3>
+                <button type="button" class="demo-close" aria-label="關閉"></button>
             </div>
-            <p class="project-desc">
-                使用 PHP 與 MySQL 建構的數位化租屋媒合平台。專案將租屋條件與歷屆評價進行資料結構化，提供使用者客觀的決策依據。
-            </p>
-            <div class="skills" style="margin-bottom: 20px; justify-content: flex-start;">
-                <span class="skill-tag">PHP</span>
-                <span class="skill-tag">MySQL</span>
-                <span class="skill-tag">系統分析</span>
-                <span class="skill-tag">API 串接</span>
-            </div>
-
-            <div class="feature-item">
-                <div class="feature-img-container">
-                    <img src="feature1.png" alt="Smart ROC 適配度演算法" class="feature-img">
-                </div>
-                <div class="feature-text-content">
-                    <h4 class="feature-subtitle">1. 實作適配度演算法</h4>
-                    <p class="feature-desc">將使用者對租金、交通、安全等偏好條件轉換為動態權重，透過後端計算各房源的適配百分比，並以雷達圖呈現運算結果。</p>
-                </div>
-            </div>
-
-            <div class="feature-item">
-                <div class="feature-img-container">
-                    <img src="feature2.png" alt="Google Maps API 整合" class="feature-img">
-                </div>
-                <div class="feature-text-content">
-                    <h4 class="feature-subtitle">2. 串接 Google Maps API</h4>
-                    <p class="feature-desc">於房源詳細頁面介接 Google Maps 服務，標示座標並輸出周邊超商、車站等生活機能之地標距離，提供視覺化地理資訊。</p>
-                </div>
-            </div>
-
-            <div class="feature-item">
-                <div class="feature-img-container">
-                    <img src="feature3.png" alt="評價與資料綁定" class="feature-img">
-                </div>
-                <div class="feature-text-content">
-                    <h4 class="feature-subtitle">3. 關聯式資料庫設計</h4>
-                    <p class="feature-desc">設計租客評價與續租意願表單。將居住經驗寫入資料庫並與對應房源建立關聯，作為系統查詢的歷史依據。</p>
-                </div>
-            </div>
-
-            <!-- 雙按鈕區塊 (原程式碼保留) -->
-            <div class="btn-group">
-                <a href="https://github.com/ko0423/php-housing-match-core" target="_blank" class="btn-primary">查看 GitHub 核心模組</a>
-                <a href="project.html" class="btn-secondary">查看系統架構與文件</a>
+            <div class="demo-body">
+                <div class="demo-panel" data-panel="housing" hidden></div>
+                <div class="demo-panel" data-panel="rpg" hidden></div>
+                <div class="demo-panel" data-panel="sevens" hidden></div>
             </div>
         </div>
-
-        <div class="project-card" style="margin-top: 25px;">
-            <div class="project-header">
-                <h3 class="project-title">物件導向 RPG 戰鬥模擬器</h3>
-                <span class="project-role">核心邏輯開發</span>
-            </div>
-            <p class="project-desc" style="margin-bottom: 0;">
-                使用 C++Builder 開發 RPG 戰鬥模擬器。實作類別繼承、多型與物件組合來設計角色與技能架構，並透過 VCL Timer 元件實作事件觸發，控制回合制遊戲迴圈與狀態管理。
-            </p>
-            <div class="skills" style="margin-top: 20px; margin-bottom: 0; justify-content: flex-start;">
-                <span class="skill-tag">C++</span>
-                <span class="skill-tag">OOP</span>
-                <span class="skill-tag">VCL 元件</span>
-            </div>
-            <a href="https://github.com/ko0423/cpp-rpg-simulator" target="_blank" class="btn-primary" style="margin-top: 20px;">查看 GitHub 專案與展示</a>
-        </div>
-
     </div>
 
-    <!-- Lightbox -->
-    <div id="imageModal" class="lightbox-modal">
-        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
-        <img class="lightbox-content" id="expandedImg">
-    </div>
-
-    <script>
-        var modal = document.getElementById("imageModal");
-        var modalImg = document.getElementById("expandedImg");
-        var imgs = document.getElementsByClassName("feature-img");
-        for (var i = 0; i < imgs.length; i++) {
-            imgs[i].onclick = function(){
-                modal.style.display = "block";
-                modalImg.src = this.src;
-            }
-        }
-        function closeLightbox() { modal.style.display = "none"; }
-        modal.onclick = function(event) { if (event.target == modal) { closeLightbox(); } }
-    </script>
+    <script src="demo.js"></script>
 
 </body>
 </html>

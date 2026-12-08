@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>排七撲克牌遊戲 - C++ 原始碼｜柯樂 LE KO 作品集</title>
+    <meta name="description" content="以 C++ 開發的主控台排七遊戲，玩家與三位電腦對戰。包含程式結構說明、編譯方式與完整原始碼。">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="柯樂 LE KO 作品集">
+    <meta property="og:title" content="排七撲克牌遊戲 - C++ 原始碼｜柯樂 LE KO">
+    <meta property="og:description" content="C++ 主控台排七遊戲：亂數洗牌、氣泡排序理牌、出牌規則檢查與電腦出牌邏輯，附完整原始碼並可線上試玩。">
+    <meta property="og:url" content="https://ko0423.github.io/KoKo/sevens/">
+    <meta property="og:image" content="https://ko0423.github.io/KoKo/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="zh_TW">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../demo.css">
+</head>
+<body>
+
+    <nav>
+        <a href="../index.html" class="nav-logo">PORTFOLIO</a>
+        <div class="nav-links">
+            <a href="../index.html">首頁</a>
+            <a href="../index.html#projects">專案</a>
+            <a href="https://github.com/ko0423" target="_blank" rel="noopener">GitHub</a>
+        </div>
+    </nav>
+
+    <main class="report-container">
+
+        <h1 class="report-title">排七撲克牌遊戲 - C++ 原始碼</h1>
+        <p class="report-desc">以 C++ 開發的主控台排七遊戲（課程期末專題），由玩家與三位電腦對戰。程式以結構（struct）描述牌、牌桌與玩家，並以函式拆分洗牌、發牌、理牌、規則檢查與出牌流程。</p>
+        <div class="tag-row">
+            <span class="skill-tag">C++</span>
+            <span class="skill-tag">陣列與排序</span>
+            <span class="skill-tag">規則判斷</span>
+        </div>
+
+        <div class="btn-group">
+            <button type="button" class="btn-demo" data-demo="sevens">線上試玩</button>
+            <a href="seven.cpp" download class="btn-secondary">下載 seven.cpp</a>
+        </div>
+
+        <div class="diagram-section">
+            <h2 class="diagram-title">遊戲規則</h2>
+            <ul class="tech-list">
+                <li>52 張牌以亂數洗牌後輪流發給 4 位玩家，每人 13 張；持有黑桃 7 的玩家先出。</li>
+                <li>各花色以 7 為起點，只能接在該花色已出牌的兩端（例如已有 6–8，下一張只能出 5 或 9）。</li>
+                <li>有牌可接時必須出牌；無牌可接時必須棄一張牌，該牌點數計入扣分（A=1、J=11、Q=12、K=13）。</li>
+                <li>任一玩家出完手牌即結束，扣分最低者獲勝（可並列）。</li>
+            </ul>
+        </div>
+
+        <div class="diagram-section">
+            <h2 class="diagram-title">程式結構</h2>
+            <div class="d-table-wrap">
+                <table class="d-table">
+                    <tr><th>名稱</th><th>說明</th></tr>
+                    <tr><td><code>struct Card</code></td><td>一張牌：花色（0–3）與點數（1–13）。</td></tr>
+                    <tr><td><code>struct Board</code></td><td>牌桌：各花色是否已出 7，以及已接龍的最小點數 <code>lowEnd</code> 與最大點數 <code>highEnd</code>。</td></tr>
+                    <tr><td><code>struct Player</code></td><td>玩家：暱稱、手牌陣列、手牌數、棄牌數、扣分，以及是否為電腦。</td></tr>
+                    <tr><td><code>initDeck</code> / <code>shuffleDeck</code></td><td>建立 52 張牌，並由後往前逐張與隨機位置交換來洗牌；可輸入亂數種子重現同一副牌。</td></tr>
+                    <tr><td><code>dealCards</code></td><td>依序輪流發牌給 4 位玩家。</td></tr>
+                    <tr><td><code>sortHand</code></td><td>氣泡排序：先比花色、再比點數，整理每位玩家的手牌。</td></tr>
+                    <tr><td><code>isValidMove</code></td><td>規則檢查：7 可直接出；其他牌必須是該花色 <code>lowEnd - 1</code> 或 <code>highEnd + 1</code>。</td></tr>
+                    <tr><td><code>playerTurn</code></td><td>玩家回合：檢查是否有牌可接，再依輸入的編號出牌或棄牌，並驗證輸入是否合法。</td></tr>
+                    <tr><td><code>aiTurn</code></td><td>電腦回合：有牌可接時打出第一張可出的牌；否則棄掉點數最小的牌，降低扣分。</td></tr>
+                    <tr><td><code>printBoard</code> / <code>printHand</code></td><td>以 ANSI 色碼顯示牌桌與手牌，紅心、方塊顯示為紅色，並提示各花色下一張可接的牌。</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="diagram-section">
+            <h2 class="diagram-title">編譯與執行</h2>
+            <ul class="tech-list">
+                <li>程式使用 <code>system("cls")</code> 與 <code>system("pause")</code>，需在 Windows 命令提示字元執行。</li>
+                <li>C++Builder：直接開啟 <code>seven.cpp</code> 編譯執行，中文可在繁體中文 Windows 正常顯示。</li>
+                <li>g++（MinGW）：<code>g++ seven.cpp -o seven.exe</code>，執行前先輸入 <code>chcp 65001</code> 將命令提示字元切換為 UTF-8。</li>
+            </ul>
+        </div>
+
+        <div class="diagram-section">
+            <h2 class="diagram-title">完整原始碼</h2>
+            <pre class="code-block"><code><span>#include &lt;iostream&gt;</span><span>#include &lt;cstdlib&gt;</span><span>#include &lt;ctime&gt;</span><span>#include &lt;iomanip&gt;</span><span>#include &lt;string&gt;</span><span></span><span>using namespace std;</span><span></span><span>const int NUM_SUITS = 4;</span><span>const int NUM_RANKS = 13;</span><span>const int NUM_PLAYERS = 4;</span><span></span><span>#define RESET   "\033[0m"</span><span>#define RED     "\033[1;31m"</span><span>#define WHITE   "\033[1;37m"</span><span>#define GRAY    "\033[1;30m"</span><span>#define YELLOW  "\033[1;33m"</span><span></span><span>const char* SUIT_NAMES[] = {"黑桃", "紅心", "方塊", "梅花"};</span><span></span><span>struct Card {</span><span>    int suit;</span><span>    int rank;</span><span>};</span><span></span><span>struct Board {</span><span>    bool hasSeven[NUM_SUITS];</span><span>    int lowEnd[NUM_SUITS];</span><span>    int highEnd[NUM_SUITS];</span><span>};</span><span></span><span>struct Player {</span><span>    int id;</span><span>    char name[20];</span><span>    Card hand[13];</span><span>    int handCount;</span><span>    int foldCount;</span><span>    int score;</span><span>    bool isComputer;</span><span>};</span><span></span><span>void initDeck(Card deck[]);</span><span>void shuffleDeck(Card deck[], int seed);</span><span>void dealCards(Card deck[], Player players[]);</span><span>void sortHand(Card hand[], int count);</span><span>void printCard(Card c);</span><span>void printBoard(Board b);</span><span>void printHand(Player p);</span><span>bool isValidMove(Card c, Board b);</span><span>void playerTurn(Player *p, Board *b);</span><span>void aiTurn(Player *p, Board *b);</span><span>void removeCardFromHand(Player *p, int index);</span><span>int calculateScore(Player p);</span><span></span><span>int main() {</span><span>    int seed;</span><span>    cout &lt;&lt; "請輸入亂數種子 (輸入 0 使用系統時間): ";</span><span>    cin &gt;&gt; seed;</span><span>    if (seed == 0) srand(time(0));</span><span>    else srand(seed);</span><span></span><span>    Card deck[52];</span><span>    Player players[NUM_PLAYERS];</span><span>    Board board;</span><span></span><span>    for(int i=0; i&lt;NUM_SUITS; i++) {</span><span>        board.hasSeven[i] = false;</span><span>        board.lowEnd[i] = 7;</span><span>        board.highEnd[i] = 7;</span><span>    }</span><span></span><span>    players[0].id = 0;</span><span>    players[0].isComputer = false;</span><span>    cout &lt;&lt; "請輸入您的暱稱: ";</span><span>    cin &gt;&gt; players[0].name;</span><span>    players[0].handCount = 0;</span><span>    players[0].foldCount = 0;</span><span>    players[0].score = 0;</span><span>    </span><span>    const char* aiNames[] = {"電腦A", "電腦B", "電腦C"};</span><span>    for(int i=1; i&lt;NUM_PLAYERS; i++) {</span><span>        players[i].id = i;</span><span>        players[i].isComputer = true;</span><span>        players[i].handCount = 0;</span><span>        players[i].foldCount = 0;</span><span>        players[i].score = 0;</span><span>        </span><span>        int k=0;</span><span>        while(aiNames[i-1][k] != '\0') {</span><span>            players[i].name[k] = aiNames[i-1][k];</span><span>            k++;</span><span>        }</span><span>        players[i].name[k] = '\0';</span><span>    }</span><span></span><span>    initDeck(deck);</span><span>    shuffleDeck(deck, seed);</span><span>    dealCards(deck, players);</span><span></span><span>    cout &lt;&lt; "\n正在為所有玩家理牌...\n";</span><span>    for(int i=0; i&lt;NUM_PLAYERS; i++) {</span><span>        sortHand(players[i].hand, players[i].handCount);</span><span>    }</span><span></span><span>    int currentPlayer = -1;</span><span>    for(int i=0; i&lt;NUM_PLAYERS; i++) {</span><span>        for(int j=0; j&lt;players[i].handCount; j++) {</span><span>            if(players[i].hand[j].suit == 0 &amp;&amp; players[i].hand[j].rank == 7) {</span><span>                currentPlayer = i;</span><span>                break;</span><span>            }</span><span>        }</span><span>    }</span><span>    cout &lt;&lt; "由持有 " &lt;&lt; WHITE &lt;&lt; "[黑桃 7]" &lt;&lt; RESET &lt;&lt; " 的 " &lt;&lt; players[currentPlayer].name &lt;&lt; " 先攻。\n";</span><span>    system("pause");</span><span></span><span>    bool gameOver = false;</span><span>    while(!gameOver) {</span><span>        system("cls");</span><span>        </span><span>        printBoard(board);</span><span>        </span><span>        cout &lt;&lt; "----------------------------------------\n";</span><span>        for(int i=1; i&lt;NUM_PLAYERS; i++) {</span><span>            cout &lt;&lt; left &lt;&lt; setw(8) &lt;&lt; players[i].name &lt;&lt; ": 剩 " &lt;&lt; setw(2) &lt;&lt; players[i].handCount &lt;&lt; " 張 | ";</span><span>        }</span><span>        cout &lt;&lt; "\n----------------------------------------\n";</span><span></span><span>        Player *p = &amp;players[currentPlayer];</span><span>        cout &lt;&lt; YELLOW &lt;&lt; "&gt;&gt;&gt; 輪到: " &lt;&lt; p-&gt;name &lt;&lt; " &lt;&lt;&lt;" &lt;&lt; RESET &lt;&lt; endl;</span><span></span><span>        if(p-&gt;isComputer) {</span><span>            aiTurn(p, &amp;board);</span><span>            cout &lt;&lt; "(按任意鍵繼續...)\n";</span><span>            system("pause"); </span><span>        } else {</span><span>            printHand(*p);</span><span>            playerTurn(p, &amp;board);</span><span>            system("pause");</span><span>        }</span><span></span><span>        if(p-&gt;handCount == 0) {</span><span>            system("cls");</span><span>            printBoard(board);</span><span>            cout &lt;&lt; "\n\n" &lt;&lt; YELLOW &lt;&lt; "****************************************\n";</span><span>            cout &lt;&lt; "            遊戲結束! \n";</span><span>            cout &lt;&lt; "   " &lt;&lt; p-&gt;name &lt;&lt; " 率先出完手牌，本局終止。\n";</span><span>            cout &lt;&lt; "   (正在結算最終扣分，請看下方排名...)\n";</span><span>            cout &lt;&lt; "****************************************" &lt;&lt; RESET &lt;&lt; "\n";</span><span>            gameOver = true;</span><span>        } else {</span><span>            currentPlayer = (currentPlayer + 1) % NUM_PLAYERS;</span><span>        }</span><span>    }</span><span></span><span>    cout &lt;&lt; "\n=================================================\n";</span><span>    cout &lt;&lt; "             最終戰績統計 (分數結算)             \n";</span><span>    cout &lt;&lt; "=================================================\n";</span><span>    </span><span>    int minScore = 10000;</span><span>    for(int i=0; i&lt;NUM_PLAYERS; i++) {</span><span>        int s = calculateScore(players[i]);</span><span>        if(s &lt; minScore) minScore = s;</span><span>    }</span><span></span><span>    for(int i=0; i&lt;NUM_PLAYERS; i++) {</span><span>        int finalScore = calculateScore(players[i]);</span><span>        </span><span>        cout &lt;&lt; "選手: " &lt;&lt; left &lt;&lt; setw(10) &lt;&lt; players[i].name; </span><span>        cout &lt;&lt; " | 總共棄牌 " &lt;&lt; right &lt;&lt; setw(2) &lt;&lt; players[i].foldCount &lt;&lt; " 張";</span><span>        cout &lt;&lt; " | 累積扣分: " &lt;&lt; right &lt;&lt; setw(3) &lt;&lt; finalScore &lt;&lt; " 分";</span><span>        </span><span>        if(finalScore == minScore) {</span><span>            cout &lt;&lt; " (贏家!)";</span><span>        }</span><span>        </span><span>        cout &lt;&lt; endl;</span><span>    }</span><span>    cout &lt;&lt; "=================================================\n";</span><span>    </span><span>    system("pause");</span><span>    return 0;</span><span>}</span><span></span><span>void initDeck(Card deck[]) {</span><span>    int idx = 0;</span><span>    for(int s=0; s&lt;NUM_SUITS; s++) {</span><span>        for(int r=1; r&lt;=NUM_RANKS; r++) {</span><span>            deck[idx].suit = s;</span><span>            deck[idx].rank = r;</span><span>            idx++;</span><span>        }</span><span>    }</span><span>}</span><span></span><span>void shuffleDeck(Card deck[], int seed) {</span><span>    for(int i=51; i&gt;0; i--) {</span><span>        int j = rand() % (i + 1);</span><span>        Card temp = deck[i];</span><span>        deck[i] = deck[j];</span><span>        deck[j] = temp;</span><span>    }</span><span>}</span><span></span><span>void dealCards(Card deck[], Player players[]) {</span><span>    for(int i=0; i&lt;52; i++) {</span><span>        int pIdx = i % NUM_PLAYERS;</span><span>        int hIdx = players[pIdx].handCount;</span><span>        players[pIdx].hand[hIdx] = deck[i];</span><span>        players[pIdx].handCount++;</span><span>    }</span><span>}</span><span></span><span>void sortHand(Card hand[], int count) {</span><span>    for(int i=0; i&lt;count-1; i++) {</span><span>        for(int j=0; j&lt;count-1-i; j++) {</span><span>            bool needSwap = false;</span><span>            if(hand[j].suit &gt; hand[j+1].suit) needSwap = true;</span><span>            else if(hand[j].suit == hand[j+1].suit) {</span><span>                if(hand[j].rank &gt; hand[j+1].rank) needSwap = true;</span><span>            }</span><span></span><span>            if(needSwap) {</span><span>                Card temp = hand[j];</span><span>                hand[j] = hand[j+1];</span><span>                hand[j+1] = temp;</span><span>            }</span><span>        }</span><span>    }</span><span>}</span><span></span><span>void printCard(Card c) {</span><span>    const char* ranks[] = {" ", "A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"};</span><span>    const char* suitChinese[] = {"黑桃", "紅心", "方塊", "梅花"};</span><span>    </span><span>    string color = (c.suit == 1 || c.suit == 2) ? RED : WHITE;</span><span>    </span><span>    cout &lt;&lt; color &lt;&lt; "[" &lt;&lt; suitChinese[c.suit] &lt;&lt; " " &lt;&lt; ranks[c.rank] &lt;&lt; "]" &lt;&lt; RESET;</span><span>}</span><span></span><span>void printBoard(Board b) {</span><span>    const char* ranks[] = {" ", "A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"};</span><span>    </span><span>    cout &lt;&lt; "\n======== 目前牌局接龍狀態 ========\n";</span><span>    for(int s=0; s&lt;NUM_SUITS; s++) {</span><span>        string color = (s == 1 || s == 2) ? RED : WHITE;</span><span>        </span><span>        cout &lt;&lt; color &lt;&lt; setw(6) &lt;&lt; SUIT_NAMES[s] &lt;&lt; RESET &lt;&lt; " : ";</span><span></span><span>        if(!b.hasSeven[s]) {</span><span>            cout &lt;&lt; GRAY &lt;&lt; "(等待 7)" &lt;&lt; RESET;</span><span>        } else {</span><span>            for (int r = b.lowEnd[s]; r &lt;= b.highEnd[s]; r++) {</span><span>                cout &lt;&lt; color &lt;&lt; "[" &lt;&lt; setw(2) &lt;&lt; ranks[r] &lt;&lt; "]" &lt;&lt; RESET;</span><span>            }</span><span></span><span>            cout &lt;&lt; GRAY &lt;&lt; "  &lt;需: ";</span><span>            if(b.lowEnd[s] &gt; 1) cout &lt;&lt; ranks[b.lowEnd[s]-1] &lt;&lt; " "; </span><span>            if(b.highEnd[s] &lt; 13) cout &lt;&lt; ranks[b.highEnd[s]+1];     </span><span>            cout &lt;&lt; "&gt;" &lt;&lt; RESET;</span><span>        }</span><span>        cout &lt;&lt; endl;</span><span>    }</span><span>    cout &lt;&lt; "==================================\n";</span><span>}</span><span></span><span>void printHand(Player p) {</span><span>    cout &lt;&lt; "您的手牌: \n";</span><span>    for(int i=0; i&lt;p.handCount; i++) {</span><span>        cout &lt;&lt; "(" &lt;&lt; setw(2) &lt;&lt; i+1 &lt;&lt; ")"; </span><span>        printCard(p.hand[i]);</span><span>        cout &lt;&lt; " ";</span><span>        if((i+1)%5 == 0) cout &lt;&lt; endl;</span><span>    }</span><span>    cout &lt;&lt; endl;</span><span>}</span><span></span><span>bool isValidMove(Card c, Board b) {</span><span>    if(c.rank == 7) return true;</span><span>    if(!b.hasSeven[c.suit]) return false;</span><span>    if(c.rank == b.lowEnd[c.suit] - 1) return true;</span><span>    if(c.rank == b.highEnd[c.suit] + 1) return true;</span><span>    return false;</span><span>}</span><span></span><span>void removeCardFromHand(Player *p, int index) {</span><span>    for(int i=index; i &lt; p-&gt;handCount - 1; i++) {</span><span>        p-&gt;hand[i] = p-&gt;hand[i+1];</span><span>    }</span><span>    p-&gt;handCount--;</span><span>}</span><span></span><span>void playerTurn(Player *p, Board *b) {</span><span>    bool canPlay = false;</span><span>    for(int i=0; i&lt;p-&gt;handCount; i++) {</span><span>        if(isValidMove(p-&gt;hand[i], *b)) {</span><span>            canPlay = true;</span><span>            break;</span><span>        }</span><span>    }</span><span></span><span>    if(!canPlay) {</span><span>        cout &lt;&lt; RED &lt;&lt; "&gt;&gt;&gt; 系統偵測：您沒有牌可以接龍，必須棄牌! &lt;&lt;&lt;" &lt;&lt; RESET &lt;&lt; endl;</span><span>        cout &lt;&lt; "請輸入要棄牌的編號 (1 ~ " &lt;&lt; p-&gt;handCount &lt;&lt; "): ";</span><span>        int choice;</span><span>        cin &gt;&gt; choice;</span><span>        while(choice &lt; 1 || choice &gt; p-&gt;handCount) {</span><span>            cout &lt;&lt; "輸入錯誤，請重試: ";</span><span>            cin &gt;&gt; choice;</span><span>        }</span><span>        </span><span>        int idx = choice - 1;</span><span>        Card foldedCard = p-&gt;hand[idx];</span><span>        p-&gt;foldCount++;</span><span>        p-&gt;score += foldedCard.rank;</span><span>        </span><span>        cout &lt;&lt; "您棄了 "; printCard(foldedCard); cout &lt;&lt; "，增加扣分 " &lt;&lt; foldedCard.rank &lt;&lt; " 分。\n";</span><span>        removeCardFromHand(p, idx);</span><span>    } else {</span><span>        cout &lt;&lt; "請選擇要出的牌 (輸入編號): ";</span><span>        int choice;</span><span>        cin &gt;&gt; choice;</span><span>        </span><span>        bool valid = false;</span><span>        while(!valid) {</span><span>            if(choice &lt; 1 || choice &gt; p-&gt;handCount) {</span><span>                cout &lt;&lt; "編號錯誤: ";</span><span>                cin &gt;&gt; choice;</span><span>                continue;</span><span>            }</span><span>            if(!isValidMove(p-&gt;hand[choice-1], *b)) {</span><span>                cout &lt;&lt; "這張牌不符合規則! 請重選: ";</span><span>                cin &gt;&gt; choice;</span><span>                continue;</span><span>            }</span><span>            valid = true;</span><span>        }</span><span></span><span>        int idx = choice - 1;</span><span>        Card played = p-&gt;hand[idx];</span><span>        cout &lt;&lt; "您打出了 "; printCard(played); cout &lt;&lt; endl;</span><span></span><span>        if(played.rank == 7) b-&gt;hasSeven[played.suit] = true;</span><span>        else if(played.rank &lt; 7) b-&gt;lowEnd[played.suit] = played.rank;</span><span>        else b-&gt;highEnd[played.suit] = played.rank;</span><span></span><span>        removeCardFromHand(p, idx);</span><span>    }</span><span>}</span><span></span><span>void aiTurn(Player *p, Board *b) {</span><span>    int playableIndices[13];</span><span>    int playableCount = 0;</span><span></span><span>    for(int i=0; i&lt;p-&gt;handCount; i++) {</span><span>        if(isValidMove(p-&gt;hand[i], *b)) {</span><span>            playableIndices[playableCount] = i;</span><span>            playableCount++;</span><span>        }</span><span>    }</span><span></span><span>    if(playableCount &gt; 0) {</span><span>        int bestIdx = playableIndices[0]; </span><span>        Card toPlay = p-&gt;hand[bestIdx];</span><span>        </span><span>        cout &lt;&lt; "&gt;&gt;&gt; " &lt;&lt; p-&gt;name &lt;&lt; " 打出了 "; printCard(toPlay); cout &lt;&lt; endl;</span><span></span><span>        if(toPlay.rank == 7) b-&gt;hasSeven[toPlay.suit] = true;</span><span>        else if(toPlay.rank &lt; 7) b-&gt;lowEnd[toPlay.suit] = toPlay.rank;</span><span>        else b-&gt;highEnd[toPlay.suit] = toPlay.rank;</span><span></span><span>        removeCardFromHand(p, bestIdx);</span><span>    } else {</span><span>        int minRankIdx = 0;</span><span>        int minRank = 100;</span><span>        </span><span>        for(int i=0; i&lt;p-&gt;handCount; i++) {</span><span>            if(p-&gt;hand[i].rank &lt; minRank) {</span><span>                minRank = p-&gt;hand[i].rank;</span><span>                minRankIdx = i;</span><span>            }</span><span>        }</span><span></span><span>        Card foldedCard = p-&gt;hand[minRankIdx];</span><span>        p-&gt;foldCount++;</span><span>        p-&gt;score += foldedCard.rank;</span><span>        </span><span>        cout &lt;&lt; "&gt;&gt;&gt; " &lt;&lt; p-&gt;name &lt;&lt; " 無牌可出，棄了一張牌 (扣分增加) &lt;&lt;&lt;\n";</span><span>        removeCardFromHand(p, minRankIdx);</span><span>    }</span><span>}</span><span></span><span>int calculateScore(Player p) {</span><span>    return p.score;</span><span>}</span></code></pre>
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        <p class="footer-name">柯樂 LE KO</p>
+        <div class="footer-links">
+            <a href="mailto:kole0423@gmail.com">kole0423@gmail.com</a>
+            <a href="https://github.com/ko0423" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <p class="footer-copy">&copy; 2026 柯樂</p>
+    </footer>
+
+    <div id="demoModal" class="demo-modal" aria-hidden="true">
+        <div class="demo-dialog" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
+            <div class="demo-head">
+                <h3 id="demoModalTitle">線上試玩</h3>
+                <button type="button" class="demo-close" aria-label="關閉"></button>
+            </div>
+            <div class="demo-body">
+                <div class="demo-panel" data-panel="housing" hidden></div>
+                <div class="demo-panel" data-panel="rpg" hidden></div>
+                <div class="demo-panel" data-panel="sevens" hidden></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../demo.js"></script>
+
+</body>
+</html>
